@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 FearlessXCR7 - India's First Simulation Trading Futures Prop Firm MVP</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #16213e 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(15, 23, 42, 0.95);
+            border: 1px solid #1e3a8a;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 2px solid #1e40af;
+            padding-bottom: 20px;
+        }
+        
+        .header h1 {
+            color: #3b82f6;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+        }
+        
+        .header p { color: #a0aec0; font-size: 1.1em; }
+        
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 30px; }
+        
+        .card {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid #1e40af;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.1);
+        }
+        
+        .card h3 { color: #3b82f6; margin-bottom: 15px; }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #cbd5e1;
+            font-weight: 500;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #1e40af;
+            background: #0f172a;
+            color: #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
+        }
+        
+        button {
+            background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.4);
+        }
+        
+        button:active { transform: translateY(0); }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .stat-box {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            border: 1px solid #1e40af;
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+        }
+        
+        .stat-label { color: #94a3b8; font-size: 12px; margin-bottom: 5px; }
+        .stat-value { color: #3b82f6; font-size: 24px; font-weight: bold; }
+        .stat-value.warning { color: #f59e0b; }
+        .stat-value.danger { color: #ef4444; }
+        .stat-value.success { color: #10b981; }
+        
+        .trade-list {
+            margin-top: 20px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .trade-item {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border-left: 4px solid #3b82f6;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .trade-item.loss { border-left-color: #ef4444; }
+        .trade-item.profit { border-left-color: #10b981; }
+        
+        .trade-details { flex: 1; }
+        .trade-symbol { color: #3b82f6; font-weight: bold; }
+        .trade-pnl { font-size: 18px; font-weight: bold; }
+        .trade-pnl.loss { color: #ef4444; }
+        .trade-pnl.profit { color: #10b981; }
+        
+        .status {
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 18px;
+            margin: 20px 0;
+        }
+        
+        .status.pass {
+            background: linear-gradient(135deg, #10b98166 0%, #05927733 100%);
+            border: 2px solid #10b981;
+            color: #d1fae5;
+        }
+        
+        .status.fail {
+            background: linear-gradient(135deg, #ef444466 0%, #dc262633 100%);
+            border: 2px solid #ef4444;
+            color: #fee2e2;
+        }
+        
+        .ai-section {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 2px solid #8b5cf6;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .ai-response {
+            background: #0f172a;
+            border: 1px solid #8b5cf6;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 10px;
+            color: #c4b5fd;
+            line-height: 1.6;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .delete-btn {
+            background: #ef4444;
+            padding: 8px 12px;
+            font-size: 12px;
+            margin-left: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .grid { grid-template-columns: 1fr; }
+            .stats { grid-template-columns: repeat(2, 1fr); }
+            .header h1 { font-size: 1.8em; }
+        }
+        
+        .scroll-bar::-webkit-scrollbar { width: 6px; }
+        .scroll-bar::-webkit-scrollbar-track { background: #0f172a; }
+        .scroll-bar::-webkit-scrollbar-thumb { background: #3b82f6; border-radius: 3px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 FearlessXCR7</h1>
+            <p>India's First Simulation Trading Futures Prop Firm MVP</p>
+            <p style="font-size: 0.9em; margin-top: 10px; color: #64748b;">100% Free | Built with Google AI Studio + Gemini API</p>
+        </div>
+        
+        <div class="grid">
+            <!-- Account Setup Card -->
+            <div class="card">
+                <h3>📊 Account Setup</h3>
+                <div class="form-group">
+                    <label for="startingBalance">Starting Balance (₹ or $)</label>
+                    <input type="number" id="startingBalance" placeholder="100000" value="100000" min="1000">
+                </div>
+                <div class="form-group">
+                    <label for="dailyLossLimit">Daily Loss Limit (%)</label>
+                    <input type="number" id="dailyLossLimit" placeholder="-5" value="-5" max="0">
+                </div>
+                <div class="form-group">
+                    <label for="maxDrawdown">Max Drawdown (%)</label>
+                    <input type="number" id="maxDrawdown" placeholder="-10" value="-10" max="0">
+                </div>
+                <button onclick="initializeAccount()">🎯 Start Simulation</button>
+                <button onclick="resetAllData()" style="background: #f59e0b; margin-top: 10px;">🔄 Reset All Data</button>
+            </div>
+            
+            <!-- Trade Entry Card -->
+            <div class="card">
+                <h3>📈 Log New Trade</h3>
+                <div class="form-group">
+                    <label for="symbol">Trading Symbol</label>
+                    <input type="text" id="symbol" placeholder="ES, NQ, AAPL" value="ES">
+                </div>
+                <div class="form-group">
+                    <label for="direction">Direction</label>
+                    <select id="direction">
+                        <option value="LONG">LONG (Buy)</option>
+                        <option value="SHORT">SHORT (Sell)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="quantity">Quantity</label>
+                    <input type="number" id="quantity" placeholder="1" value="1" min="0.01">
+                </div>
+                <div class="form-group">
+                    <label for="entryPrice">Entry Price</label>
+                    <input type="number" id="entryPrice" placeholder="4500" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label for="exitPrice">Exit Price</label>
+                    <input type="number" id="exitPrice" placeholder="4510" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label for="stopLoss">Stop Loss Price</label>
+                    <input type="number" id="stopLoss" placeholder="4490" step="0.01">
+                </div>
+                <button onclick="recordTrade()">📝 Record Trade</button>
+            </div>
+        </div>
+        
+        <!-- Performance Stats -->
+        <div class="stats">
+            <div class="stat-box">
+                <div class="stat-label">Account Balance</div>
+                <div class="stat-value" id="accountBalance">₹0</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Daily Loss %</div>
+                <div class="stat-value" id="dailyLoss">0%</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Max Drawdown %</div>
+                <div class="stat-value" id="maxDD">0%</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Win Rate</div>
+                <div class="stat-value" id="winRate">0%</div>
+            </div>
+        </div>
+        
+        <!-- Account Status -->
+        <div id="statusContainer" style="display: none;">
+            <div id="accountStatus" class="status pass">✅ PASS - Account Active</div>
+        </div>
+        
+        <!-- Trade History -->
+        <div class="card">
+            <h3>💼 Trade History</h3>
+            <div class="trade-list scroll-bar" id="tradeList">
+                <p style="color: #64748b; text-align: center; padding: 20px;">No trades logged yet. Start trading to see your history.</p>
+            </div>
+        </div>
+        
+        <!-- AI Risk Manager -->
+        <div class="ai-section">
+            <h3 style="color: #8b5cf6; margin-bottom: 15px;">🤖 AI Risk Manager (Powered by Gemini)</h3>
+            <button onclick="analyzeWithAI()" style="background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);">🧠 Analyze My Performance</button>
+            <div id="aiResponse" style="display: none;">
+                <div class="ai-response" id="aiText"></div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Global State
+        let appState = {
+            accountBalance: 0,
+            startingBalance: 100000,
+            dailyLossLimit: -5,
+            maxDrawdown: -10,
+            trades: [],
+            accountStatus: 'PASS'
+        };
+        
+        // Load from localStorage
+        function loadState() {
+            const saved = localStorage.getItem('fearlessxcr7State');
+            if (saved) appState = JSON.parse(saved);
+            updateUI();
+        }
+        
+        // Save to localStorage
+        function saveState() {
+            localStorage.setItem('fearlessxcr7State', JSON.stringify(appState));
+        }
+        
+        function initializeAccount() {
+            appState.startingBalance = parseFloat(document.getElementById('startingBalance').value);
+            appState.accountBalance = appState.startingBalance;
+            appState.dailyLossLimit = parseFloat(document.getElementById('dailyLossLimit').value);
+            appState.maxDrawdown = parseFloat(document.getElementById('maxDrawdown').value);
+            appState.trades = [];
+            appState.accountStatus = 'PASS';
+            saveState();
+            updateUI();
+            alert(`✅ Account initialized with ₹${appState.startingBalance}`);
